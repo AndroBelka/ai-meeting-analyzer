@@ -1,0 +1,13 @@
+.git
+.env
+.venv
+venv
+__pycache__
+*.py[cod]
+data
+*.sqlite
+*.sqlite3
+*.db
+work
+outputs
+README.md

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>AI-анализатор встреч</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">✳</div>
+      <div>
+        <p class="eyebrow">Учебный инструмент</p>
+        <h1>AI-анализатор встреч</h1>
+        <p class="intro">Загрузите запись — получите расшифровку и конспект по её аудио.</p>
+      </div>
+    </header>
+
+    <section class="sources" aria-label="Добавление видеозаписи">
+      <div class="source-card">
+        <div class="source-heading">
+          <span class="step">01</span>
+          <div><h2>Загрузить с компьютера</h2><p>Видео MP4 или WebM, до <span id="max-size">100</span> МБ</p></div>
+        </div>
+        <label class="upload-zone" for="video-file">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <span class="upload-title">Выберите видеофайл</span>
+          <span class="upload-hint">Обработка начнётся сразу после загрузки</span>
+          <input id="video-file" type="file" accept=".mp4,.webm,video/mp4,video/webm">
+        </label>
+      </div>
+
+      <div class="source-card cloud-card">
+        <div class="source-heading">
+          <span class="step">02</span>
+          <div><h2>Добавить из облака</h2><p>Публичная ссылка Dropbox</p></div>
+        </div>
+        <form id="cloud-form">
+          <label for="cloud-url">Ссылка на видеозапись</label>
+          <div class="cloud-input-row">
+            <input id="cloud-url" type="url" placeholder="https://www.dropbox.com/..." required autocomplete="url">
+            <button class="primary-button" type="submit">Добавить из облака</button>
+          </div>
+        </form>
+        <p class="source-note">Ссылка должна быть доступна для скачивания без входа в Dropbox.</p>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="meetings-section" aria-labelledby="meetings-title">
+      <div class="section-title-row">
+        <div><p class="eyebrow">Ваши записи</p><h2 id="meetings-title">Встречи</h2></div>
+        <span id="meeting-count" class="count-pill">0</span>
+      </div>
+      <div id="meeting-list" class="meeting-list" aria-live="polite"></div>
+    </section>
+    <footer>Анализируется только аудиодорожка. Видеофайлы удаляются после обработки.</footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
